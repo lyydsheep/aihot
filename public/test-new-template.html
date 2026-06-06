@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日科技观察 · 2026-06-06</title>
+  <style>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #1a1a1a;
+  --gold: #b8860b;
+  --bg: #f5f0e8;
+  --paper: #faf7f2;
+  --muted: #555;
+  --card-border: #e0dbc8;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Noto Serif SC', Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+/* ── Masthead ── */
+.masthead {
+  text-align: center;
+  padding: 1.2rem 0 1rem;
+  border-top: 3px double var(--ink);
+  border-bottom: 3px double var(--ink);
+  margin-bottom: 0;
+}
+.masthead-name {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+}
+.masthead-date {
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #777;
+  margin-top: 0.4rem;
+}
+
+/* ── Section blocks (full-width) ── */
+.section-block {
+  background: var(--paper);
+  padding: 1.6rem 2rem;
+  border-bottom: 1px solid #bbb;
+}
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+.section-hint {
+  font-size: 0.65rem;
+  color: #999;
+  margin-left: 0.5rem;
+  font-weight: 400;
+}
+
+/* ── Hero ── */
+.hero {
+  background: var(--paper);
+  padding: 2.2rem 2.5rem 2rem;
+  border-bottom: 1px solid #bbb;
+}
+.hero-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.hero-title a { color: var(--ink); text-decoration: none; }
+.hero-title a:hover { color: var(--gold); text-decoration: underline; }
+.hero-editorial {
+  font-style: italic;
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.9;
+  border-left: 4px solid var(--gold);
+  padding-left: 1.2rem;
+  max-width: 680px;
+}
+.hero-editorial .drop-cap {
+  float: left;
+  font-size: 3.6rem;
+  line-height: 0.85;
+  padding-right: 0.15em;
+  font-weight: 700;
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* ── Horizontal scroll cards ── */
+.scroll-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.scroll-row::-webkit-scrollbar { height: 4px; }
+.scroll-row::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+.scroll-row::-webkit-scrollbar-track { background: transparent; }
+
+/* Builder card */
+.builder-card {
+  flex: 0 0 auto;
+  min-width: 200px;
+  max-width: 260px;
+  background: white;
+  padding: 10px 14px;
+  border: 1px solid var(--card-border);
+  border-left: 3px solid var(--gold);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+.builder-card-author {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.builder-card-text {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+  flex: 1;
+}
+.builder-card-link {
+  font-size: 0.72rem;
+  color: var(--gold);
+  margin-top: 6px;
+}
+.builder-card-link a { color: var(--gold); text-decoration: none; }
+.builder-card-link a:hover { text-decoration: underline; }
+
+/* AI card */
+.ai-card {
+  flex: 0 0 auto;
+  min-width: 220px;
+  max-width: 280px;
+  background: white;
+  padding: 12px 14px;
+  border: 1px solid var(--card-border);
+  border-top: 2px solid var(--gold);
+  scroll-snap-align: start;
+}
+.ai-card-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+.ai-card-title a { color: var(--ink); text-decoration: none; }
+.ai-card-title a:hover { color: var(--gold); text-decoration: underline; }
+.ai-card-summary {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ── Two-column row (周刊 + GitHub) ── */
+.two-col {
+  display: flex;
+  background: var(--paper);
+  border-bottom: 1px solid #bbb;
+}
+.two-col-left {
+  flex: 1;
+  padding: 1.6rem 2rem;
+  border-right: 1px solid #ddd;
+}
+.two-col-right {
+  flex: 1;
+  padding: 1.6rem 2rem;
+}
+
+/* 周刊 items */
+.weekly-item {
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px dotted #d0c8b8;
+}
+.weekly-item:last-child { border-bottom: none; margin-bottom: 0; }
+.weekly-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.2rem;
+}
+.weekly-title a { color: var(--ink); text-decoration: none; }
+.weekly-title a:hover { color: var(--gold); text-decoration: underline; }
+.weekly-summary {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* GitHub grid */
+.gh-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gh-card {
+  flex: 0 0 calc(50% - 3px);
+  background: white;
+  padding: 7px 9px;
+  border: 1px solid #e8e4d8;
+}
+.gh-card-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.gh-card-name a { color: var(--ink); text-decoration: none; }
+.gh-card-name a:hover { color: var(--gold); text-decoration: underline; }
+.gh-card-desc {
+  font-size: 0.72rem;
+  color: #888;
+  line-height: 1.4;
+  margin-top: 1px;
+}
+.gh-card-stars {
+  font-size: 0.7rem;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+/* ── Empty state ── */
+.empty { font-style: italic; color: #999; font-size: 0.85rem; }
+
+/* ── Footer ── */
+.footer {
+  padding: 1.4rem;
+  text-align: center;
+  font-size: 0.72rem;
+  color: #999;
+  letter-spacing: 0.12em;
+  background: var(--paper);
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .two-col { flex-direction: column; }
+  .two-col-left { border-right: none; border-bottom: 1px solid #ddd; }
+  .builder-card { min-width: 160px; max-width: 220px; }
+  .ai-card { min-width: 180px; max-width: 240px; }
+  .hero { padding: 1.5rem 1.2rem; }
+  .section-block { padding: 1.2rem 1rem; }
+  .wrap { padding: 0 0.8rem 2rem; }
+  .gh-card { flex: 0 0 100%; }
+}</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-name">每日科技观察</div>
+    <div class="masthead-date">2026-06-06</div>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-title"><a href="https://example.com/1" target="_blank" rel="noopener">Anthropic 发布 Claude 4.6，模型能力再升级</a></h1>
+    <p class="hero-editorial"><span class="drop-cap">作</span>为科技编辑，我认为本周最值得关注的事件莫过于 Claude 4.6 的发布。这不仅是一次模型迭代，更标志着 AI Agent 从概念走向产品化的关键转折。Skills API 的引入让开发者能够以模块化方式编排 AI 工作流，这种设计思路远超竞品。</p>
+  </section>
+
+  <section class="section-block">
+    <div class="section-label">Builder 动态<span class="section-hint">← 滑动查看更多 →</span></div>
+    <div class="scroll-row">
+      <div class="builder-card">
+    <div class="builder-card-author">Guillermo Rauch</div>
+    <div class="builder-card-text">Claude Cowork is the most ambitious agent platform we have seen. The Skills API model fundamentally changes how developers interact with AI systems.</div>
+    <div class="builder-card-link"><a href="https://x.com/rauchg" target="_blank" rel="noopener">→ 查看原文</a></div>
+  </div>
+<div class="builder-card">
+    <div class="builder-card-author">Aaron Levie</div>
+    <div class="builder-card-text">Enterprise AI adoption is accelerating faster than cloud did. The key bottleneck is not technology but organizational readiness and change management.</div>
+    <div class="builder-card-link"><a href="https://x.com/levie" target="_blank" rel="noopener">→ 查看原文</a></div>
+  </div>
+<div class="builder-card">
+    <div class="builder-card-author">Garry Tan</div>
+    <div class="builder-card-text">The best founders understand that AI is not just a feature — it is a platform shift on the scale of mobile and cloud combined.</div>
+    <div class="builder-card-link"><a href="https://x.com/garrytan" target="_blank" rel="noopener">→ 查看原文</a></div>
+  </div>
+<div class="builder-card">
+    <div class="builder-card-author">Kelsey Hightower</div>
+    <div class="builder-card-text">Simplicity is the ultimate sophistication in system design. The best abstractions hide complexity without limiting capability.</div>
+    <div class="builder-card-link"><a href="https://x.com/kelseyhightower" target="_blank" rel="noopener">→ 查看原文</a></div>
+  </div>
+<div class="builder-card">
+    <div class="builder-card-author">Andrej Karpathy</div>
+    <div class="builder-card-text">The future of programming is not writing code but curating and guiding AI-generated solutions. We are becoming AI shepherds.</div>
+    <div class="builder-card-link"><a href="https://x.com/karpathy" target="_blank" rel="noopener">→ 查看原文</a></div>
+  </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-label">AI 动态<span class="section-hint">← 滑动查看更多 →</span></div>
+    <div class="scroll-row">
+      <div class="ai-card">
+    <div class="ai-card-title"><a href="https://example.com/2" target="_blank" rel="noopener">Anthropic 发布 Claude 4.6，新增 Skills API</a></div>
+    <div class="ai-card-summary">Claude 4.6 带来了全新的 Skills API，允许开发者自定义 AI 工作流。这标志着 Anthropic 在 agent 领域的重要布局。</div>
+  </div>
+<div class="ai-card">
+    <div class="ai-card-title"><a href="https://example.com/3" target="_blank" rel="noopener">OpenAI 与 Apple 达成深度合作</a></div>
+    <div class="ai-card-summary">ChatGPT 将深度集成到 iOS 18 中，Siri 获得 GPT-5 能力。用户无需注册即可在系统级使用 AI。</div>
+  </div>
+<div class="ai-card">
+    <div class="ai-card-title"><a href="https://example.com/4" target="_blank" rel="noopener">Google 推出 Gemini 3.0 多模态模型</a></div>
+    <div class="ai-card-summary">Gemini 3.0 支持实时视频理解，多模态能力大幅提升。面向开发者提供慷慨的免费 tier。</div>
+  </div>
+<div class="ai-card">
+    <div class="ai-card-title"><a href="https://example.com/5" target="_blank" rel="noopener">Cloudflare 发布 AI Gateway 2.0</a></div>
+    <div class="ai-card-summary">支持多模型路由和成本优化，企业可统一管理所有 AI API 调用。内置缓存和 fallback 策略。</div>
+  </div>
+<div class="ai-card">
+    <div class="ai-card-title"><a href="https://example.com/6" target="_blank" rel="noopener">Meta 开源新一代代码生成模型</a></div>
+    <div class="ai-card-summary">CodeLlama 3 在 HumanEval 基准上超越 GPT-4，支持 100+ 编程语言，上下文窗口达 128K。</div>
+  </div>
+<div class="ai-card">
+    <div class="ai-card-title"><a href="https://example.com/7" target="_blank" rel="noopener">阿里巴巴发布通义千问 3.0</a></div>
+    <div class="ai-card-summary">在 MMLU 和 C-Eval 等中文基准测试上取得最佳成绩，支持 1M 超长上下文。</div>
+  </div>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <div class="two-col-left">
+      <div class="section-label">技术周刊</div>
+      <div class="weekly-item">
+      <div class="weekly-title"><a href="https://ruanyifeng.com/399" target="_blank" rel="noopener">#399 · AI 与编程的范式转移</a></div>
+      <div class="weekly-summary">探讨 LLM 如何重塑软件工程的各个环节，从需求分析到代码审查。</div>
+    </div>
+<div class="weekly-item">
+      <div class="weekly-title"><a href="https://ruanyifeng.com/398" target="_blank" rel="noopener">#398 · 前端工具链 2026</a></div>
+      <div class="weekly-summary">Vite 6.0、Biome 2.0、Turbopack 的进展与对比，前端构建进入 Rust 时代。</div>
+    </div>
+<div class="weekly-item">
+      <div class="weekly-title"><a href="https://ruanyifeng.com/397" target="_blank" rel="noopener">#397 · 数据库新趋势</a></div>
+      <div class="weekly-summary">向量数据库与 SQL 的融合，DuckDB 在生产环境中的创新应用案例。</div>
+    </div>
+    </div>
+    <div class="two-col-right">
+      <div class="section-label">GitHub 趋势</div>
+      <div class="gh-grid">
+        <div class="gh-card">
+    <div class="gh-card-name"><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener">obra/superpowers</a></div>
+    <div class="gh-card-desc">AI agent 开发框架</div>
+    <div class="gh-card-stars">1,008 stars today</div>
+  </div>
+<div class="gh-card">
+    <div class="gh-card-name"><a href="https://github.com/CopilotKit" target="_blank" rel="noopener">CopilotKit/CopilotKit</a></div>
+    <div class="gh-card-desc">React AI 组件库</div>
+    <div class="gh-card-stars">613 stars today</div>
+  </div>
+<div class="gh-card">
+    <div class="gh-card-name"><a href="https://github.com/withastro" target="_blank" rel="noopener">withastro/astro</a></div>
+    <div class="gh-card-desc">现代 Web 框架</div>
+    <div class="gh-card-stars">487 stars today</div>
+  </div>
+<div class="gh-card">
+    <div class="gh-card-name"><a href="https://github.com/pkgxdev" target="_blank" rel="noopener">pkgxdev/pkgx</a></div>
+    <div class="gh-card-desc">通用包管理器</div>
+    <div class="gh-card-stars">352 stars today</div>
+  </div>
+<div class="gh-card">
+    <div class="gh-card-name"><a href="https://github.com/microsoft" target="_blank" rel="noopener">microsoft/typescript</a></div>
+    <div class="gh-card-desc">TypeScript 7.0 beta</div>
+    <div class="gh-card-stars">298 stars today</div>
+  </div>
+<div class="gh-card">
+    <div class="gh-card-name"><a href="https://github.com/oven-sh" target="_blank" rel="noopener">oven-sh/bun</a></div>
+    <div class="gh-card-desc">快速 JS 运行时</div>
+    <div class="gh-card-stars">264 stars today</div>
+  </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">由 DeepSeek 整理聚合 · 2026-06-06</footer>
+
+</div>
+</body>
+</html>
